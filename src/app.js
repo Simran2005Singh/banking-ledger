@@ -16,7 +16,12 @@ app.get("/api/v1/health", (req, res) => {
 });
 
 // routes will be mounted here later (auth, accounts, transactions)
+import authRouter from "./routes/auth.routes.js";
+
+app.use("/api/v1/auth", authRouter);
 
 app.use(errorHandler); // must be last
+import accountRouter from "./routes/account.routes.js";
 
+app.use("/api/v1/accounts", accountRouter);
 export default app;
