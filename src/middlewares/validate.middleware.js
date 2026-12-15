@@ -1,7 +1,7 @@
 import ApiError from "../utils/apierror.js";
 
-const validate = (schema) => (req, res, next) => {
-  const result = schema.safeParse(req.body);
+const validate = (schema, source = "body") => (req, res, next) => {
+  const result = schema.safeParse(req[source] ?? {});
   if (!result.success) {
     const errors = result.error.issues.map((i) => ({
       field: i.path.join("."),
@@ -9,7 +9,13 @@ const validate = (schema) => (req, res, next) => {
     }));
     throw new ApiError(400, "Validation failed", errors);
   }
-  req.body = result.data; // cleaned values (trimmed, lowercased)
+
+  if (source === "body") {
+    req.body = result.data;
+  } else {
+    // req.query can't be reassigned in newer Express, so cleaned values go here
+    req.validated = { ...req.validated, [source]: result.data };
+  }
   next();
 };
 

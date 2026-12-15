@@ -20,8 +20,20 @@ import authRouter from "./routes/auth.routes.js";
 
 app.use("/api/v1/auth", authRouter);
 
-app.use(errorHandler); // must be last
+ // must be last
 import accountRouter from "./routes/account.routes.js";
 
 app.use("/api/v1/accounts", accountRouter);
+import transactionRouter from "./routes/transaction.routes.js";
+
+app.use("/api/v1/transactions", transactionRouter);
+import helmet from "helmet";
+import { generalLimiter } from "./middlewares/ratelimiter.middleware.js";
+
+app.use(helmet());
+app.use(generalLimiter);
+import adminRouter from "./routes/admin.routes.js";
+
+app.use("/api/v1/admin", adminRouter);
+app.use(errorHandler);
 export default app;

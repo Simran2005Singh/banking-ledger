@@ -14,5 +14,8 @@ router.post("/refresh-token", refreshAccessToken);
 
 router.post("/logout", verifyJWT, logoutUser);
 router.get("/me", verifyJWT, getCurrentUser);
+import { authLimiter } from "../middlewares/ratelimiter.middleware.js";
 
+router.post("/register", authLimiter, validate(registerSchema), registerUser);
+router.post("/login", authLimiter, validate(loginSchema), loginUser);
 export default router;
